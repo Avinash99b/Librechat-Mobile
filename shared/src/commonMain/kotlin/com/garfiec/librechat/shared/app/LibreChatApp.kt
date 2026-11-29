@@ -15,7 +15,9 @@ import coil3.memory.MemoryCache
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
+import com.garfiec.librechat.core.data.datastore.AppPreferences
 import com.garfiec.librechat.core.data.datastore.DateTimePrefsStore
+import com.garfiec.librechat.core.data.datastore.PreferenceStore
 import com.garfiec.librechat.core.data.datastore.SettingsDataStore
 import com.garfiec.librechat.core.data.datastore.ThemeDataStore
 import com.garfiec.librechat.core.model.preferences.DEFAULT_LANGUAGE
@@ -67,6 +69,12 @@ fun LibreChatApp(modifier: Modifier = Modifier) {
     val serverTheme by themeDataStore.serverTheme.collectAsState(initial = themeDataStore.initialServerTheme)
     val useDynamicColor by themeDataStore.useDynamicColor.collectAsState(initial = themeDataStore.initialUseDynamicColor)
     val storedUiStyle by themeDataStore.uiStyle.collectAsState(initial = themeDataStore.initialUiStyle)
+    // Null until the first read lands, so the theme isn't painted with a guess at AMOLED. Remembered
+    // so a recomposition doesn't restart the collection on a fresh flow.
+    val preferenceStore = koinInject<PreferenceStore>()
+    val amoledBlack by remember(preferenceStore) {
+        preferenceStore.observe(AppPreferences.AmoledBlack)
+    }.collectAsState(initial = null)
 
     val settingsDataStore = koinInject<SettingsDataStore>()
     // Gate on the language warm-up too so a persisted non-system language is applied before the
@@ -86,13 +94,14 @@ fun LibreChatApp(modifier: Modifier = Modifier) {
         ThemeMode.DARK -> true
         ThemeMode.SYSTEM -> systemDark
     }
-    if (themeReady && localeReady && dateTimeReady) {
+    if (themeReady && localeReady && dateTimeReady && amoledBlack != null) {
         LibreChatTheme(
             darkTheme = darkTheme,
             accentColor = Color(accentColorArgb),
             useDynamicColor = useDynamicColor,
             uiStyle = storedUiStyle,
             serverTheme = serverTheme?.painted,
+            amoledBlack = amoledBlack == true,
         ) {
             Box(modifier.fillMaxSize().clearFocusOnTap()) {
                 LibreChatNavHost(appLocaleTag = appLocale)

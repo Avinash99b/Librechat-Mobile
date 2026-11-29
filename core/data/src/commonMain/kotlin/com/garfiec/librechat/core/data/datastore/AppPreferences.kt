@@ -133,6 +133,12 @@ object AppPreferences {
         decode = { it.takeIf { fraction -> fraction in 0f..1f } },
     )
 
+    /**
+     * Whether Switchboard's dark theme paints its surfaces pure black for AMOLED screens, instead of
+     * the generated dark grey. Device-wide, like the rest of the theme choices. Off by default.
+     */
+    val AmoledBlack = boolPreference("amoled_black", default = always(false))
+
     val all: List<PreferenceSpec<*, *>> =
         listOf(
             SiteIcons,
@@ -153,5 +159,6 @@ object AppPreferences {
             NotificationAsksAnswered,
             ArtifactDisplay,
             ArtifactSplitFraction,
+            AmoledBlack,
         )
 }

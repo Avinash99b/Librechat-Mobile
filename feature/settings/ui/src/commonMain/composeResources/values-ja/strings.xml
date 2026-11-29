@@ -1112,4 +1112,7 @@
     <string name="notifications_system_settings_description">サウンドやロック画面などはデバイスの設定で</string>
     <string name="notifications_scheduled">スケジュールされたチャット</string>
     <string name="notifications_scheduled_description">スケジュールされたチャットの実行時、またはサーバーが一時停止したとき</string>
+    <!-- AMOLED black (Settings › Appearance) -->
+    <string name="amoled_black">AMOLEDブラックを有効にする</string>
+    <string name="amoled_black_desc">ダークモードで純粋な黒の背景を使用します。OLED画面では消費電力を抑えられます。</string>
 </resources>

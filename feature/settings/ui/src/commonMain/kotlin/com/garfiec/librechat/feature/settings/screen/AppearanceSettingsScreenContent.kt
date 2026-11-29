@@ -19,6 +19,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tablet
@@ -82,6 +83,7 @@ class AppearanceSettingsActions(
     val onUseDynamicColor: (Boolean) -> Unit,
     val onAccentColor: (argb: Int) -> Unit,
     val onTabletSidebarGestureEnabled: (Boolean) -> Unit,
+    val onAmoledBlack: (Boolean) -> Unit,
 )
 
 @Composable
@@ -111,6 +113,15 @@ fun AppearanceSettingsContent(
                     useDynamicColor = uiState.useDynamicColor,
                     serverTheme = uiState.serverTheme?.painted,
                     onSelect = actions.onThemeMode,
+                )
+            }
+            row(key = "amoled_black_toggle") {
+                SettingsSwitchRow(
+                    icon = Icons.Default.DarkMode,
+                    title = stringResource(Res.string.amoled_black),
+                    description = stringResource(Res.string.amoled_black_desc),
+                    checked = uiState.amoledBlack,
+                    onCheckedChange = actions.onAmoledBlack,
                 )
             }
         }

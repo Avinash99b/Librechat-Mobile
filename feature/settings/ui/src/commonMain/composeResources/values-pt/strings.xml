@@ -1129,4 +1129,7 @@
     <string name="notifications_system_settings_description">Som, tela de bloqueio e mais, nas configurações do dispositivo</string>
     <string name="notifications_scheduled">Conversas agendadas</string>
     <string name="notifications_scheduled_description">Quando uma conversa agendada é executada ou o seu servidor pausa uma</string>
+    <!-- AMOLED black (Settings › Appearance) -->
+    <string name="amoled_black">Ativar preto AMOLED</string>
+    <string name="amoled_black_desc">Usa fundos pretos puros no modo escuro. Poupa bateria em ecrãs OLED.</string>
 </resources>

@@ -1160,4 +1160,7 @@
     <string name="notifications_system_settings_description">Звук, экран блокировки и другое в настройках устройства</string>
     <string name="notifications_scheduled">Запланированные чаты</string>
     <string name="notifications_scheduled_description">Когда запланированный чат запускается или сервер его приостанавливает</string>
+    <!-- AMOLED black (Settings › Appearance) -->
+    <string name="amoled_black">Включить AMOLED-чёрный</string>
+    <string name="amoled_black_desc">Использовать чисто чёрный фон в тёмной теме. Экономит энергию на OLED-экранах.</string>
 </resources>

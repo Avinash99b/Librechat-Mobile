@@ -1,5 +1,7 @@
 package com.garfiec.librechat.feature.settings.viewmodel
 
+import com.garfiec.librechat.core.data.datastore.AppPreferences
+import com.garfiec.librechat.core.data.datastore.PreferenceStore
 import com.garfiec.librechat.core.data.datastore.ThemeDataStore
 import com.garfiec.librechat.core.model.config.theme.ServerThemeDefinition
 import com.garfiec.librechat.core.model.preferences.ServerTheme
@@ -26,6 +28,10 @@ class AppearanceSettingsViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private val themeDataStore = mockk<ThemeDataStore>(relaxed = true)
+    private val amoledFlow = MutableStateFlow(false)
+    private val preferenceStore = mockk<PreferenceStore>(relaxed = true) {
+        every { observe(AppPreferences.AmoledBlack) } returns amoledFlow
+    }
     private val storedStyle = MutableStateFlow<UiStyle?>(null)
     private val serverTheme = MutableStateFlow<ServerTheme?>(null)
     private val acme = ServerThemeDefinition("Acme", light = emptyMap(), dark = emptyMap())
@@ -47,7 +53,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `setThemeMode writes the theme`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
 
         viewModel.setThemeMode(ThemeMode.DARK)
         advanceUntilIdle()
@@ -57,7 +63,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `setUiStyle to the platform default clears the stored choice`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
 
         // Android's platform default is Material: storing it would pin the user to today's
         // default instead of following the platform.
@@ -69,7 +75,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `setUiStyle away from the platform default stores it`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
 
         viewModel.setUiStyle(UiStyle.LIQUID_GLASS)
         advanceUntilIdle()
@@ -79,7 +85,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `uiState resolves an unset style to the platform default and a stored one as stored`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
         advanceUntilIdle()
         assertThat(viewModel.uiState.value.uiStyle).isEqualTo(UiStyle.MATERIAL)
 
@@ -90,7 +96,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `a server theme that is on puts its colours on screen, and the user's accent stays theirs`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
         serverTheme.value = ServerTheme(serverId = "srv1", definition = acme, enabled = true)
         advanceUntilIdle()
 
@@ -101,7 +107,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `picking Switchboard's colours takes the server's off screen`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
         serverTheme.value = ServerTheme(serverId = "srv1", definition = acme, enabled = false)
         advanceUntilIdle()
 
@@ -110,7 +116,7 @@ class AppearanceSettingsViewModelTest {
 
     @Test
     fun `the choice is written for the server whose theme is shown`() = runTest {
-        val viewModel = AppearanceSettingsViewModel(themeDataStore)
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
         serverTheme.value = ServerTheme(serverId = "srv1", definition = acme, enabled = true)
         advanceUntilIdle()
 
@@ -118,5 +124,20 @@ class AppearanceSettingsViewModelTest {
         advanceUntilIdle()
 
         coVerify { themeDataStore.setUseServerTheme("srv1", false) }
+    }
+
+    @Test
+    fun `amoled black follows the stored preference and is written through it`() = runTest {
+        val viewModel = AppearanceSettingsViewModel(themeDataStore, preferenceStore)
+        advanceUntilIdle()
+        assertThat(viewModel.uiState.value.amoledBlack).isFalse()
+
+        viewModel.setAmoledBlack(true)
+        advanceUntilIdle()
+        coVerify { preferenceStore.set(AppPreferences.AmoledBlack, true) }
+
+        amoledFlow.value = true
+        advanceUntilIdle()
+        assertThat(viewModel.uiState.value.amoledBlack).isTrue()
     }
 }

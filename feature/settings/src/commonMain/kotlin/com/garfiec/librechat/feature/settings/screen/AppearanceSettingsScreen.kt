@@ -40,6 +40,7 @@ fun AppearanceSettingsPage(
                 onUseDynamicColor = viewModel::setUseDynamicColor,
                 onAccentColor = viewModel::setAccentColor,
                 onTabletSidebarGestureEnabled = generalViewModel::setTabletSidebarGestureEnabled,
+                onAmoledBlack = viewModel::setAmoledBlack,
             )
         },
         onNavigateToChatLayout = onNavigateToChatLayout,

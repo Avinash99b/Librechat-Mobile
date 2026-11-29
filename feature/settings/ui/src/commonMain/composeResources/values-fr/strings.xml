@@ -1129,4 +1129,7 @@
     <string name="notifications_system_settings_description">Son, écran de verrouillage et plus, dans les réglages de l'appareil</string>
     <string name="notifications_scheduled">Discussions planifiées</string>
     <string name="notifications_scheduled_description">Quand une discussion planifiée s’exécute ou que votre serveur en met une en pause</string>
+    <!-- AMOLED black (Settings › Appearance) -->
+    <string name="amoled_black">Activer le noir AMOLED</string>
+    <string name="amoled_black_desc">Utilise des arrière-plans noirs purs en mode sombre. Économise l’énergie sur les écrans OLED.</string>
 </resources>

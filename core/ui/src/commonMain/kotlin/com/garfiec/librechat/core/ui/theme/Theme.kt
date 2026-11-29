@@ -53,6 +53,9 @@ expect fun glassCapability(): GlassCapability
  * app-wide.
  *
  * [uiStyle] is the user's stored choice; null (nothing stored) means [platformDefaultUiStyle].
+ *
+ * [amoledBlack] paints Switchboard's own dark surfaces pure black; it has no effect in light mode
+ * or while [serverTheme] supplies the palette, which is the server's to define.
  */
 @Composable
 fun LibreChatTheme(
@@ -61,9 +64,10 @@ fun LibreChatTheme(
     useDynamicColor: Boolean = false,
     uiStyle: UiStyle? = null,
     serverTheme: ServerThemeDefinition? = null,
+    amoledBlack: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colors = rememberThemeColors(darkTheme, accentColor, useDynamicColor, serverTheme)
+    val colors = rememberThemeColors(darkTheme, accentColor, useDynamicColor, serverTheme, amoledBlack)
     val capability = remember { glassCapability() }
     CompositionLocalProvider(
         LocalGlassLevel provides capability.takeIf { (uiStyle ?: platformDefaultUiStyle()) == UiStyle.LIQUID_GLASS },
@@ -117,11 +121,13 @@ private fun rememberThemeColors(
     accentColor: Color,
     useDynamicColor: Boolean,
     serverTheme: ServerThemeDefinition?,
+    amoledBlack: Boolean = false,
 ): ThemeColors {
     if (serverTheme != null) {
         return remember(serverTheme, darkTheme) {
             val colors = serverTheme.resolve(darkTheme)
             val appearance = serverTheme.appearance(darkTheme)
+            // A server theme's palette is the server's to define; AMOLED only restyles Switchboard's.
             ThemeColors(
                 scheme = serverColorScheme(colors, darkTheme),
                 tokens = ThemeTokens.server(colors, darkTheme, appearance),
@@ -129,7 +135,10 @@ private fun rememberThemeColors(
             )
         }
     }
-    val scheme = rememberLibreChatColorScheme(darkTheme, accentColor, useDynamicColor)
+    val seedScheme = rememberLibreChatColorScheme(darkTheme, accentColor, useDynamicColor)
+    val scheme = remember(seedScheme, amoledBlack, darkTheme) {
+        if (amoledBlack && darkTheme) seedScheme.amoledBlack() else seedScheme
+    }
     return remember(scheme, darkTheme) { ThemeColors(scheme, ThemeTokens.switchboard(scheme, darkTheme)) }
 }
 

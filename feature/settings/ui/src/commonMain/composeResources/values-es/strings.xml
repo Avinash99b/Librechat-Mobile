@@ -1129,4 +1129,7 @@
     <string name="notifications_system_settings_description">Sonido, pantalla de bloqueo y más, en los ajustes del dispositivo</string>
     <string name="notifications_scheduled">Chats programados</string>
     <string name="notifications_scheduled_description">Cuando se ejecuta un chat programado o tu servidor pausa uno</string>
+    <!-- AMOLED black (Settings › Appearance) -->
+    <string name="amoled_black">Activar negro AMOLED</string>
+    <string name="amoled_black_desc">Usa fondos negros puros en el modo oscuro. Ahorra batería en pantallas OLED.</string>
 </resources>

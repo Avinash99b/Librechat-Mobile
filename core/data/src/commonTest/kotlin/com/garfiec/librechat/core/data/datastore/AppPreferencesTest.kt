@@ -65,6 +65,7 @@ class AppPreferencesTest {
             "notification_asks_answered" to everyChannel(emptyList<String>()),
             "artifact_display_mode" to everyChannel(ArtifactDisplayMode.AUTOMATIC),
             "artifact_split_fraction" to everyChannel(0.5f),
+            "amoled_black" to everyChannel(false),
         )
         assertEquals(expected, actual)
     }

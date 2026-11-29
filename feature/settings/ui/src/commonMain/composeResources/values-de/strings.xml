@@ -1128,4 +1128,7 @@
     <string name="notifications_system_settings_description">Ton, Sperrbildschirm und mehr in den Geräteeinstellungen</string>
     <string name="notifications_scheduled">Geplante Chats</string>
     <string name="notifications_scheduled_description">Wenn ein geplanter Chat läuft oder dein Server einen pausiert</string>
+    <!-- AMOLED black (Settings › Appearance) -->
+    <string name="amoled_black">Amoled-Schwarz aktivieren</string>
+    <string name="amoled_black_desc">Reine schwarze Hintergründe im Dunkelmodus. Spart Strom auf OLED-Displays.</string>
 </resources>

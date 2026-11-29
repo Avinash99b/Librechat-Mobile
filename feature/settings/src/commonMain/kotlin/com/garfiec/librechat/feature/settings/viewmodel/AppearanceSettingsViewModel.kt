@@ -2,6 +2,8 @@ package com.garfiec.librechat.feature.settings.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.garfiec.librechat.core.data.datastore.AppPreferences
+import com.garfiec.librechat.core.data.datastore.PreferenceStore
 import com.garfiec.librechat.core.data.datastore.ThemeDataStore
 import com.garfiec.librechat.core.model.preferences.ThemeMode
 import com.garfiec.librechat.core.model.ui.UiStyle
@@ -16,11 +18,12 @@ import kotlinx.coroutines.launch
 
 /**
  * Backs the Appearance page and the General tab's summary row of it: theme, interface style,
- * the server's colours or Switchboard's, accent colour and wallpaper colours. Reads and writes
- * [ThemeDataStore] only.
+ * the server's colours or Switchboard's, accent colour, wallpaper colours and AMOLED black. Reads
+ * and writes [ThemeDataStore] and the AMOLED preference in [PreferenceStore].
  */
 class AppearanceSettingsViewModel(
     private val themeDataStore: ThemeDataStore,
+    private val preferenceStore: PreferenceStore,
 ) : ViewModel() {
 
     // Constant per device; queried once, as the theme does (on iOS it asks the OS version and
@@ -33,8 +36,12 @@ class AppearanceSettingsViewModel(
         themeDataStore.uiStyle,
         themeDataStore.accentColor,
         themeDataStore.useDynamicColor,
-        themeDataStore.serverTheme,
-    ) { themeMode, uiStyle, accent, dynamic, serverTheme ->
+        combine(
+            themeDataStore.serverTheme,
+            preferenceStore.observe(AppPreferences.AmoledBlack),
+            ::Pair,
+        ),
+    ) { themeMode, uiStyle, accent, dynamic, (serverTheme, amoledBlack) ->
         AppearanceSettingsUiState(
             themeMode = themeMode,
             uiStyle = uiStyle ?: platformDefaultUiStyle(),
@@ -43,6 +50,7 @@ class AppearanceSettingsViewModel(
             dynamicColorSupported = dynamicColorSupported,
             glassCapability = glassCapability,
             serverTheme = serverTheme,
+            amoledBlack = amoledBlack,
         )
     }.stateIn(
         viewModelScope,
@@ -70,6 +78,11 @@ class AppearanceSettingsViewModel(
 
     fun setUseDynamicColor(enabled: Boolean) {
         viewModelScope.launch { themeDataStore.setUseDynamicColor(enabled) }
+    }
+
+    /** Pure black surfaces in the dark theme; the app roots read this same preference to paint it. */
+    fun setAmoledBlack(enabled: Boolean) {
+        viewModelScope.launch { preferenceStore.set(AppPreferences.AmoledBlack, enabled) }
     }
 
     /**

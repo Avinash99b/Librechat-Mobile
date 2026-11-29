@@ -19,6 +19,8 @@ data class AppearanceSettingsUiState(
     val glassCapability: GlassCapability = GlassCapability.FLAT,
     /** The active server's theme (v0.8.9-rc1 `interface.theme`); null when it sets none. */
     val serverTheme: ServerTheme? = null,
+    /** Pure black surfaces in the dark theme, for AMOLED screens. */
+    val amoledBlack: Boolean = false,
 ) {
     /** The server's colours are on screen, so the accent and wallpaper colours don't apply. */
     val serverColorsOn: Boolean get() = serverTheme?.enabled == true

@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.feature.chat.components.ComparisonDualPane
 import com.garfiec.librechat.feature.chat.components.ComparisonLane
 import com.garfiec.librechat.feature.chat.components.ComparisonPane
@@ -60,6 +61,7 @@ internal fun ComparisonPanes(
     chatLayoutStyle: String,
     showAvatars: Boolean,
     showBubbles: Boolean,
+    bubbleMode: MessageBubbleMode,
     useKatex: Boolean,
     bottomContentPadding: Dp,
     /** Where the side-by-side cards end; see ChatScreen. */
@@ -228,6 +230,7 @@ internal fun ComparisonPanes(
                 chatLayoutStyle = chatLayoutStyle,
                 showAvatars = showAvatars,
                 showBubbles = showBubbles,
+                bubbleMode = bubbleMode,
                 useKatex = useKatex,
                 searchQuery = if (uiState.isSearchOpen) uiState.searchQuery else null,
                 searchMatchIndices = uiState.searchMatchIndices,
@@ -278,6 +281,7 @@ internal fun ComparisonPanes(
                 chatLayoutStyle = chatLayoutStyle,
                 showAvatars = showAvatars,
                 showBubbles = showBubbles,
+                bubbleMode = bubbleMode,
                 useKatex = useKatex,
                 bottomContentPadding = listBottomPadding,
                 scrollToBottomPadding = paneScrollToBottomPadding,

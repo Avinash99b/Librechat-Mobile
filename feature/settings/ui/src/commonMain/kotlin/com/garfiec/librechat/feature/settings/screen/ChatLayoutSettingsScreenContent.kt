@@ -35,6 +35,7 @@ import com.garfiec.librechat.core.common.EndpointConstants
 import com.garfiec.librechat.core.model.preferences.ChatFontSize
 import com.garfiec.librechat.core.model.preferences.ChatHeaderAlignment
 import com.garfiec.librechat.core.model.preferences.ChatHeaderContent
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.ui.components.AvatarImage
 import com.garfiec.librechat.core.ui.components.EndpointAvatar
 import com.garfiec.librechat.core.ui.components.adaptiveSection
@@ -52,6 +53,7 @@ class ChatAppearanceActions(
     val onHeaderContent: (ChatHeaderContent) -> Unit,
     val onHeaderAlignment: (ChatHeaderAlignment) -> Unit,
     val onShowBubbles: (Boolean) -> Unit,
+    val onBubbleMode: (MessageBubbleMode) -> Unit,
     val onShowAvatars: (Boolean) -> Unit,
 )
 
@@ -131,8 +133,27 @@ fun ChatAppearanceContent(
                 )
             }
         }
+        // Only meaningful while bubbles are on: which speakers get one.
+        if (state.showBubbles) {
+            item(key = "bubble_mode") {
+                PillGroup(
+                    label = stringResource(Res.string.bubble_mode),
+                    options = MessageBubbleMode.entries.map { bubbleModeLabel(it) },
+                    selectedIndex = state.bubbleMode.ordinal,
+                    onSelect = { actions.onBubbleMode(MessageBubbleMode.entries[it]) },
+                    description = stringResource(Res.string.bubble_mode_desc),
+                )
+            }
+        }
         item(key = "bottom_gap") { Spacer(modifier = Modifier.height(32.dp)) }
     }
+}
+
+@Composable
+private fun bubbleModeLabel(mode: MessageBubbleMode): String = when (mode) {
+    MessageBubbleMode.BOTH -> stringResource(Res.string.bubble_mode_both)
+    MessageBubbleMode.ASSISTANT -> stringResource(Res.string.bubble_mode_assistant)
+    MessageBubbleMode.USER -> stringResource(Res.string.bubble_mode_user)
 }
 
 /** Appearance's one-line summary of this page: the layout, the text size, then what the title bar shows. */
@@ -178,10 +199,11 @@ private fun ChatAppearancePreview(state: ChatLayoutSettingsUiState) {
         )
         messages.forEach { message ->
             val name = if (message.isUser) youName else agentName
+            val bubble = state.showBubbles && state.bubbleMode.appliesTo(message.isUser)
             if (twoSided) {
-                TwoSidedSample(message, name, bodyStyle, state.showBubbles, state.showAvatars)
+                TwoSidedSample(message, name, bodyStyle, bubble, state.showAvatars)
             } else {
-                ThreadSample(message, name, bodyStyle, state.showBubbles, state.showAvatars)
+                ThreadSample(message, name, bodyStyle, bubble, state.showAvatars)
             }
         }
     }

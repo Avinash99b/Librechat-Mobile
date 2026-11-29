@@ -201,6 +201,7 @@ fun ChatScreenContent(
     val chatLayoutStyle = prefs.chatLayoutStyle
     val showAvatars = prefs.showAvatars
     val showBubbles = prefs.showBubbles
+    val bubbleMode = prefs.bubbleMode
     val useKatex = prefs.latexRenderer == LatexRenderer.KATEX
     val sttEngine = prefs.sttEngine
     val sttLanguage = prefs.sttLanguage
@@ -505,6 +506,7 @@ fun ChatScreenContent(
                             chatLayoutStyle = chatLayoutStyle,
                             showAvatars = showAvatars,
                             showBubbles = showBubbles,
+                            bubbleMode = bubbleMode,
                             useKatex = useKatex,
                             bottomBarHeightPx = { inputBarHeightPx },
                             topContentPadding = topContentPadding,

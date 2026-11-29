@@ -23,6 +23,7 @@ import com.garfiec.librechat.core.model.media.IconSource
 import com.garfiec.librechat.core.model.media.isImageUrl
 import com.garfiec.librechat.core.model.media.resolveAvatarUrl
 import com.garfiec.librechat.core.model.media.resolveIconSource
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.ui.components.LoadingIndicator
 import com.garfiec.librechat.core.ui.platform.ClipboardWriter
 import com.garfiec.librechat.core.ui.platform.rememberClipboardWriter
@@ -81,6 +82,7 @@ fun ColumnScope.ChatContent(
     chatLayoutStyle: String,
     showAvatars: Boolean,
     showBubbles: Boolean,
+    bubbleMode: MessageBubbleMode,
     useKatex: Boolean,
     /**
      * The measured bottom bar (composer and the rows above it), 0 before it is measured. Read here, not
@@ -168,6 +170,7 @@ fun ColumnScope.ChatContent(
             chatLayoutStyle = chatLayoutStyle,
             showAvatars = showAvatars,
             showBubbles = showBubbles,
+            bubbleMode = bubbleMode,
             useKatex = useKatex,
             bottomContentPadding = bottomContentPadding,
             paneBottomInset = paneBottomInset,
@@ -245,6 +248,7 @@ fun ColumnScope.ChatContent(
                         chatLayoutStyle = chatLayoutStyle,
                         showAvatars = showAvatars,
                         showBubbles = showBubbles,
+                        bubbleMode = bubbleMode,
                         useKatex = useKatex,
                         topContentPadding = topContentPadding,
                         displayMessages = singleDisplayMessages,
@@ -309,6 +313,7 @@ private fun ChatMessageListPane(
     chatLayoutStyle: String,
     showAvatars: Boolean,
     showBubbles: Boolean,
+    bubbleMode: MessageBubbleMode,
     useKatex: Boolean,
     topContentPadding: Dp,
     displayMessages: List<MessageNode>,
@@ -375,6 +380,7 @@ private fun ChatMessageListPane(
         chatLayoutStyle = chatLayoutStyle,
         showAvatars = showAvatars,
         showBubbles = showBubbles,
+        bubbleMode = bubbleMode,
         useKatex = useKatex,
         searchQuery = if (uiState.isSearchOpen) uiState.searchQuery else null,
         searchMatchIndices = uiState.searchMatchIndices,

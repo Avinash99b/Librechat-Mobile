@@ -5,6 +5,7 @@ import com.garfiec.librechat.core.data.datastore.SettingsDataStore
 import com.garfiec.librechat.core.model.preferences.ChatFontSize
 import com.garfiec.librechat.core.model.preferences.ChatHeaderAlignment
 import com.garfiec.librechat.core.model.preferences.ChatHeaderContent
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.google.common.truth.Truth.assertThat
 import io.mockk.coVerify
 import io.mockk.every
@@ -28,6 +29,7 @@ class ChatLayoutSettingsViewModelTest {
     private val settingsDataStore = mockk<SettingsDataStore>(relaxed = true)
     private val layoutStyle = MutableStateFlow(ChatLayoutConstants.THREAD)
     private val showBubbles = MutableStateFlow(false)
+    private val bubbleMode = MutableStateFlow(MessageBubbleMode.BOTH)
     private val showAvatars = MutableStateFlow(true)
     private val fontSize = MutableStateFlow(ChatFontSize.MEDIUM)
     private val headerContent = MutableStateFlow(ChatHeaderContent.TITLE)
@@ -38,6 +40,7 @@ class ChatLayoutSettingsViewModelTest {
         Dispatchers.setMain(testDispatcher)
         every { settingsDataStore.chatLayoutStyle } returns layoutStyle
         every { settingsDataStore.showBubbles } returns showBubbles
+        every { settingsDataStore.bubbleMode } returns bubbleMode
         every { settingsDataStore.showAvatars } returns showAvatars
         every { settingsDataStore.chatFontSize } returns fontSize
         every { settingsDataStore.chatHeaderContent } returns headerContent
@@ -57,6 +60,7 @@ class ChatLayoutSettingsViewModelTest {
 
         layoutStyle.value = ChatLayoutConstants.TWO_SIDED
         showBubbles.value = true
+        bubbleMode.value = MessageBubbleMode.ASSISTANT
         showAvatars.value = false
         fontSize.value = ChatFontSize.LARGE
         headerContent.value = ChatHeaderContent.MODEL
@@ -67,6 +71,7 @@ class ChatLayoutSettingsViewModelTest {
             ChatLayoutSettingsUiState(
                 layoutStyle = ChatLayoutConstants.TWO_SIDED,
                 showBubbles = true,
+                bubbleMode = MessageBubbleMode.ASSISTANT,
                 showAvatars = false,
                 fontSize = ChatFontSize.LARGE,
                 headerContent = ChatHeaderContent.MODEL,
@@ -81,6 +86,7 @@ class ChatLayoutSettingsViewModelTest {
 
         viewModel.setLayoutStyle(ChatLayoutConstants.TWO_SIDED)
         viewModel.setShowBubbles(true)
+        viewModel.setBubbleMode(MessageBubbleMode.USER)
         viewModel.setShowAvatars(false)
         viewModel.setFontSize(ChatFontSize.SMALL)
         viewModel.setHeaderContent(ChatHeaderContent.NONE)
@@ -89,6 +95,7 @@ class ChatLayoutSettingsViewModelTest {
 
         coVerify { settingsDataStore.setChatLayoutStyle(ChatLayoutConstants.TWO_SIDED) }
         coVerify { settingsDataStore.setShowBubbles(true) }
+        coVerify { settingsDataStore.setBubbleMode(MessageBubbleMode.USER) }
         coVerify { settingsDataStore.setShowAvatars(false) }
         coVerify { settingsDataStore.setChatFontSize(ChatFontSize.SMALL) }
         coVerify { settingsDataStore.setChatHeaderContent(ChatHeaderContent.NONE) }

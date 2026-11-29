@@ -257,6 +257,11 @@
     <string name="chat_layout_two_sided_desc">用户消息靠右，智能体靠左</string>
     <string name="show_bubbles">显示气泡</string>
     <string name="show_bubbles_desc">为消息添加圆角气泡背景</string>
+    <string name="bubble_mode">气泡显示对象</string>
+    <string name="bubble_mode_desc">选择开启气泡时为谁添加气泡背景。</string>
+    <string name="bubble_mode_both">两者</string>
+    <string name="bubble_mode_assistant">助手</string>
+    <string name="bubble_mode_user">用户</string>
     <string name="show_avatars">显示头像</string>
     <string name="show_avatars_desc">在消息旁显示用户和智能体头像</string>
     <string name="starred_models_title">星标模型</string>

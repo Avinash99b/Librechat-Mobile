@@ -32,6 +32,7 @@ fun ChatLayoutSettingsScreen(
                 onHeaderContent = viewModel::setHeaderContent,
                 onHeaderAlignment = viewModel::setHeaderAlignment,
                 onShowBubbles = viewModel::setShowBubbles,
+                onBubbleMode = viewModel::setBubbleMode,
                 onShowAvatars = viewModel::setShowAvatars,
             ),
             contentPadding = contentPadding,

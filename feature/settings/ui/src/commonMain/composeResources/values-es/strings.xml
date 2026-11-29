@@ -263,6 +263,11 @@
     <string name="chat_layout_two_sided_desc">Mensajes del usuario a la derecha, del agente a la izquierda</string>
     <string name="show_bubbles">Mostrar burbujas</string>
     <string name="show_bubbles_desc">Añade fondos de burbuja redondeados a los mensajes</string>
+    <string name="bubble_mode">Burbujas para</string>
+    <string name="bubble_mode_desc">Elige quién recibe un fondo de burbuja cuando las burbujas están activadas.</string>
+    <string name="bubble_mode_both">Ambos</string>
+    <string name="bubble_mode_assistant">Asistente</string>
+    <string name="bubble_mode_user">Usuario</string>
     <string name="show_avatars">Mostrar avatares</string>
     <string name="show_avatars_desc">Muestra los avatares del usuario y del agente junto a los mensajes</string>
     <string name="starred_models_title">Modelos destacados</string>

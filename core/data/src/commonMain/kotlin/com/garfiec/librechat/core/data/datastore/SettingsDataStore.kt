@@ -22,6 +22,7 @@ import com.garfiec.librechat.core.model.preferences.DEFAULT_LANGUAGE
 import com.garfiec.librechat.core.model.preferences.DuringRunAction
 import com.garfiec.librechat.core.model.preferences.InlineArtifactPrefs
 import com.garfiec.librechat.core.model.preferences.LatexRenderer
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.model.preferences.StarredModelsDisplay
 import com.garfiec.librechat.core.model.preferences.TTS_SOURCE_DEVICE
 import com.garfiec.librechat.core.model.preferences.UploadRoutingMode
@@ -346,6 +347,11 @@ class SettingsDataStore(
 
     val showBubbles: Flow<Boolean> = dataStore.data.map { prefs ->
         prefs[KEY_SHOW_BUBBLES] ?: false
+    }
+
+    /** Which speakers get a bubble while [showBubbles] is on. Default [MessageBubbleMode.BOTH]. */
+    val bubbleMode: Flow<MessageBubbleMode> = dataStore.data.map { prefs ->
+        MessageBubbleMode.fromString(prefs[KEY_BUBBLE_MODE])
     }
 
     val inlineArtifactPrefs: Flow<InlineArtifactPrefs> = dataStore.data.map { prefs ->
@@ -812,6 +818,12 @@ class SettingsDataStore(
         }
     }
 
+    suspend fun setBubbleMode(mode: MessageBubbleMode) {
+        dataStore.edit { prefs ->
+            prefs[KEY_BUBBLE_MODE] = mode.toStorageString()
+        }
+    }
+
     suspend fun setInlineArtifactMermaid(enabled: Boolean) {
         dataStore.edit { prefs -> prefs[KEY_INLINE_ARTIFACT_MERMAID] = enabled }
     }
@@ -925,6 +937,7 @@ class SettingsDataStore(
         private val KEY_DRAWER_LIBRARY_TAB = stringPreferencesKey("drawer_library_tab")
         private val KEY_SHOW_AVATARS = booleanPreferencesKey("show_avatars")
         private val KEY_SHOW_BUBBLES = booleanPreferencesKey("show_bubbles")
+        private val KEY_BUBBLE_MODE = stringPreferencesKey("bubble_mode")
         private val KEY_INLINE_ARTIFACT_MERMAID = booleanPreferencesKey("inline_artifact_mermaid")
         private val KEY_INLINE_ARTIFACT_SVG = booleanPreferencesKey("inline_artifact_svg")
         private val KEY_INLINE_ARTIFACT_HTML = booleanPreferencesKey("inline_artifact_html")

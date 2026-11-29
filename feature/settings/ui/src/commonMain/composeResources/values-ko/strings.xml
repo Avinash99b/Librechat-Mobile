@@ -257,6 +257,11 @@
     <string name="chat_layout_two_sided_desc">사용자 메시지는 오른쪽, 에이전트는 왼쪽에 표시</string>
     <string name="show_bubbles">말풍선 표시</string>
     <string name="show_bubbles_desc">메시지에 둥근 말풍선 배경 추가</string>
+    <string name="bubble_mode">말풍선 대상</string>
+    <string name="bubble_mode_desc">말풍선이 켜져 있을 때 누구에게 말풍선 배경을 표시할지 선택합니다.</string>
+    <string name="bubble_mode_both">둘 다</string>
+    <string name="bubble_mode_assistant">어시스턴트</string>
+    <string name="bubble_mode_user">사용자</string>
     <string name="show_avatars">아바타 표시</string>
     <string name="show_avatars_desc">메시지 옆에 사용자와 에이전트 아바타 표시</string>
     <string name="starred_models_title">즐겨찾기한 모델</string>

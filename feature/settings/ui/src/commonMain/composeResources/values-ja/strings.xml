@@ -257,6 +257,11 @@
     <string name="chat_layout_two_sided_desc">ユーザーのメッセージを右、エージェントを左に表示</string>
     <string name="show_bubbles">吹き出しを表示</string>
     <string name="show_bubbles_desc">メッセージに角丸の吹き出し背景を追加します</string>
+    <string name="bubble_mode">吹き出しの対象</string>
+    <string name="bubble_mode_desc">吹き出しがオンのとき、どちらに吹き出しの背景を付けるかを選択します。</string>
+    <string name="bubble_mode_both">両方</string>
+    <string name="bubble_mode_assistant">アシスタント</string>
+    <string name="bubble_mode_user">ユーザー</string>
     <string name="show_avatars">アバターを表示</string>
     <string name="show_avatars_desc">メッセージの横にユーザーとエージェントのアバターを表示します</string>
     <string name="starred_models_title">スター付きモデル</string>

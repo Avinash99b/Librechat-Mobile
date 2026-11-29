@@ -263,6 +263,11 @@
     <string name="chat_layout_two_sided_desc">Mensagens do usuário à direita, do agente à esquerda</string>
     <string name="show_bubbles">Mostrar balões</string>
     <string name="show_bubbles_desc">Adicionar fundos de balão arredondados às mensagens</string>
+    <string name="bubble_mode">Balões para</string>
+    <string name="bubble_mode_desc">Escolha quem recebe um fundo de balão quando os balões estão ativados.</string>
+    <string name="bubble_mode_both">Ambos</string>
+    <string name="bubble_mode_assistant">Assistente</string>
+    <string name="bubble_mode_user">Usuário</string>
     <string name="show_avatars">Mostrar avatares</string>
     <string name="show_avatars_desc">Exibir avatares do usuário e do agente ao lado das mensagens</string>
     <string name="starred_models_title">Modelos favoritos</string>

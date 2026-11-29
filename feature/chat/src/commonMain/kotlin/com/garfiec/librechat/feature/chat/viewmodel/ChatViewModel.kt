@@ -64,6 +64,7 @@ import com.garfiec.librechat.core.model.permissions.Permission
 import com.garfiec.librechat.core.model.permissions.PermissionType
 import com.garfiec.librechat.core.model.preferences.DuringRunAction
 import com.garfiec.librechat.core.model.preferences.LatexRenderer
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.model.pullrequest.pullRequestsAvailable
 import com.garfiec.librechat.core.model.queuedturn.QueuedTurnReceiptSource
 import com.garfiec.librechat.core.model.request.ToolApprovalResolution
@@ -503,6 +504,7 @@ class ChatViewModel(
         val chatLayoutStyle: String,
         val showAvatars: Boolean,
         val showBubbles: Boolean,
+        val bubbleMode: MessageBubbleMode,
     )
 
     private data class SttAndRendererPrefs(
@@ -516,14 +518,17 @@ class ChatViewModel(
     // Combined in stages because Kotlin's `combine` maxes out at 5 args. Each stage
     // produces a typed sub-record, and they're folded into `ChatPreferences` at the end.
     // Adding a new pref: extend a sub-record (or add a third combine) — no positional casts.
+    // Paired off the backing-state path so the five-argument `combine` can carry both bubble prefs.
+    private val bubblePrefs = combine(settingsDataStore.showBubbles, settingsDataStore.bubbleMode, ::Pair)
+
     private val baseChatPrefs = combine(
         settingsDataStore.showImageDescriptions,
         settingsDataStore.dismissKeyboardOnSend,
         settingsDataStore.chatLayoutStyle,
         settingsDataStore.showAvatars,
-        settingsDataStore.showBubbles,
-    ) { imgDesc, dismissKb, layout, avatars, bubbles ->
-        BaseChatPrefs(imgDesc, dismissKb, layout, avatars, bubbles)
+        bubblePrefs,
+    ) { imgDesc, dismissKb, layout, avatars, (bubbles, bubbleMode) ->
+        BaseChatPrefs(imgDesc, dismissKb, layout, avatars, bubbles, bubbleMode)
     }
 
     private val sttAndRendererPrefs = combine(
@@ -562,6 +567,7 @@ class ChatViewModel(
             chatLayoutStyle = base.chatLayoutStyle,
             showAvatars = base.showAvatars,
             showBubbles = base.showBubbles,
+            bubbleMode = base.bubbleMode,
             latexRenderer = sttRenderer.latexRenderer,
             autoSendAfterStt = sttRenderer.autoSendAfterStt,
             sttEngine = sttRenderer.sttEngine,

@@ -263,6 +263,11 @@
     <string name="chat_layout_two_sided_desc">Benutzernachrichten rechts, Agent links</string>
     <string name="show_bubbles">Sprechblasen anzeigen</string>
     <string name="show_bubbles_desc">Nachrichten mit abgerundeten Sprechblasen-Hintergründen versehen</string>
+    <string name="bubble_mode">Sprechblasen für</string>
+    <string name="bubble_mode_desc">Wähle, wer bei aktivierten Sprechblasen einen Sprechblasen-Hintergrund erhält.</string>
+    <string name="bubble_mode_both">Beide</string>
+    <string name="bubble_mode_assistant">Assistent</string>
+    <string name="bubble_mode_user">Benutzer</string>
     <string name="show_avatars">Avatare anzeigen</string>
     <string name="show_avatars_desc">Benutzer- und Agent-Avatare neben Nachrichten anzeigen</string>
     <string name="starred_models_title">Markierte Modelle</string>

@@ -50,6 +50,7 @@ import com.garfiec.librechat.core.model.Attachment
 import com.garfiec.librechat.core.model.MinimalFeedback
 import com.garfiec.librechat.core.model.PendingAction
 import com.garfiec.librechat.core.model.media.IconSource
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.ui.glass.LocalGlassBackdrop
 import com.garfiec.librechat.core.ui.glass.glassBackdropSource
 import com.garfiec.librechat.core.ui.theme.isSurfaceDark
@@ -155,6 +156,8 @@ fun MessageList(
     chatLayoutStyle: String = ChatLayoutConstants.THREAD,
     showAvatars: Boolean = true,
     showBubbles: Boolean = false,
+    /** Which speakers get a bubble while [showBubbles] is on; resolved per row below. */
+    bubbleMode: MessageBubbleMode = MessageBubbleMode.BOTH,
     useKatex: Boolean = false,
     searchQuery: String? = null,
     searchMatchIndices: List<SearchMatch> = emptyList(),
@@ -558,6 +561,9 @@ fun MessageList(
     val ownerTextHost = remember(ownerTexts) { OwnerTextHost(ownerTexts) { retryOwnerTexts() } }
     // Parsed once per list; `contentType` below runs on every measure pass.
     val wakeups = remember(displayMessages) { wakeupsByMessageId(displayMessages) }
+    // A bubble's background is per speaker; the leaf bubble takes one resolved boolean per row.
+    val assistantBubbles = showBubbles && bubbleMode.appliesTo(isUser = false)
+    val userBubbles = showBubbles && bubbleMode.appliesTo(isUser = true)
 
     PullToRefreshBox(
         isRefreshing = isRefreshing,
@@ -759,7 +765,7 @@ fun MessageList(
                         showImageDescriptions = showImageDescriptions,
                         chatLayoutStyle = chatLayoutStyle,
                         showAvatars = showAvatars,
-                        showBubbles = showBubbles,
+                        showBubbles = if (node.message.isCreatedByUser) userBubbles else assistantBubbles,
                         avatar = node.avatar,
                         authorHidden = node.authorHidden,
                         useKatex = useKatex,
@@ -786,7 +792,7 @@ fun MessageList(
                     if (resubmit && stoppedReply?.messageId == node.message.messageId) {
                         StoppedReplyFooter(
                             action = stoppedReply,
-                            modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                            modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                         )
                     }
                     }
@@ -816,7 +822,7 @@ fun MessageList(
                                 fontSizeMultiplier = fontSizeMultiplier,
                                 chatLayoutStyle = chatLayoutStyle,
                                 showAvatars = showAvatars,
-                                showBubbles = showBubbles,
+                                showBubbles = assistantBubbles,
                                 useKatex = useKatex,
                                 streamingThinking = streamingThinking(),
                                 streamingSummary = streamingSummary,
@@ -839,7 +845,7 @@ fun MessageList(
                                 CompositionLocalProvider(LocalExpansionScope provides replyScope) {
                                     StreamingToolCallCard(
                                         toolCall = toolCall,
-                                        modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                                        modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                                         baseUrl = baseUrl,
                                         streamingAttachments = streamingWorkspace.inline,
                                         showImageDescriptions = showImageDescriptions,
@@ -858,7 +864,7 @@ fun MessageList(
                                         changes = streamingWorkspace.changes,
                                         baseUrl = baseUrl,
                                         stateKey = "streaming",
-                                        modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                                        modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                                         live = true,
                                     )
                                 }
@@ -878,7 +884,7 @@ fun MessageList(
                                     attachments = streamingWorkspace.inline,
                                     renderedToolCallIds = streamingCallIds,
                                     baseUrl = baseUrl,
-                                    modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                                    modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                                     isDarkTheme = isSurfaceDark(),
                                 )
                             }
@@ -894,7 +900,7 @@ fun MessageList(
                                 CompositionLocalProvider(LocalExpansionScope provides replyScope) {
                                     MemoryArtifactsSection(
                                         artifacts = orphanMemory,
-                                        modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                                        modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                                         stateKey = memoryArtifactsStateKey(streamingWorkspace.inline, fallback = ""),
                                         onManage = LocalOpenMemories.current,
                                         live = true,

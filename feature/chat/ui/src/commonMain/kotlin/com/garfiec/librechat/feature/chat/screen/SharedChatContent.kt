@@ -39,6 +39,7 @@ import com.garfiec.librechat.core.model.Attachment
 import com.garfiec.librechat.core.model.FILE_SOURCE_TEXT
 import com.garfiec.librechat.core.model.FileReference
 import com.garfiec.librechat.core.model.preferences.InlineArtifactPrefs
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.ui.components.AdaptiveCircularProgressIndicator
 import com.garfiec.librechat.core.ui.components.AdaptiveExtendedFloatingActionButton
 import com.garfiec.librechat.core.ui.components.AdaptiveOutlinedButton
@@ -92,6 +93,7 @@ data class SharedChatDisplay(
     val chatLayoutStyle: String = ChatLayoutConstants.THREAD,
     val showAvatars: Boolean = true,
     val showBubbles: Boolean = false,
+    val bubbleMode: MessageBubbleMode = MessageBubbleMode.BOTH,
     val showImageDescriptions: Boolean = false,
     val useKatex: Boolean = true,
     val inlineArtifactPrefs: InlineArtifactPrefs = InlineArtifactPrefs(),
@@ -226,6 +228,7 @@ fun SharedChatScaffold(
                     chatLayoutStyle = display.chatLayoutStyle,
                     showAvatars = display.showAvatars,
                     showBubbles = display.showBubbles,
+                    bubbleMode = display.bubbleMode,
                     useKatex = display.useKatex,
                     bottomContentPadding = maxOf(fabHeight + FAB_MARGIN + FAB_CONTENT_GAP, FAB_CLEARANCE),
                     // Above the FAB's top edge, not centred over it.

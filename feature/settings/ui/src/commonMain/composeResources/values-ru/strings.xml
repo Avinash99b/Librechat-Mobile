@@ -275,6 +275,11 @@
     <string name="chat_layout_two_sided_desc">Сообщения пользователя справа, агента — слева</string>
     <string name="show_bubbles">Показывать пузырьки</string>
     <string name="show_bubbles_desc">Добавлять скруглённый фон-пузырёк к сообщениям</string>
+    <string name="bubble_mode">Пузырьки для</string>
+    <string name="bubble_mode_desc">Выберите, кому показывать фон-пузырёк, когда пузырьки включены.</string>
+    <string name="bubble_mode_both">Оба</string>
+    <string name="bubble_mode_assistant">Ассистент</string>
+    <string name="bubble_mode_user">Пользователь</string>
     <string name="show_avatars">Показывать аватары</string>
     <string name="show_avatars_desc">Отображать аватары пользователя и агента рядом с сообщениями</string>
     <string name="starred_models_title">Избранные модели</string>

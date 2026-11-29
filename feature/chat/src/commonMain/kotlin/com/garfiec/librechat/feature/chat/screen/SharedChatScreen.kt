@@ -18,6 +18,7 @@ import com.garfiec.librechat.core.data.datastore.SettingsDataStore
 import com.garfiec.librechat.core.model.preferences.ChatFontSize
 import com.garfiec.librechat.core.model.preferences.InlineArtifactPrefs
 import com.garfiec.librechat.core.model.preferences.LatexRenderer
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.ui.components.share.LocalExternalUriHandler
 import com.garfiec.librechat.feature.chat.components.ChatRoot
 import com.garfiec.librechat.feature.chat.components.ParsedMarkdownCache
@@ -170,6 +171,7 @@ private fun rememberSharedChatDisplay(): SharedChatDisplay {
     val layout by settings.chatLayoutStyle.collectAsStateWithLifecycle(ChatLayoutConstants.THREAD)
     val avatars by settings.showAvatars.collectAsStateWithLifecycle(true)
     val bubbles by settings.showBubbles.collectAsStateWithLifecycle(false)
+    val bubbleMode by settings.bubbleMode.collectAsStateWithLifecycle(MessageBubbleMode.BOTH)
     val imageDescriptions by settings.showImageDescriptions.collectAsStateWithLifecycle(false)
     val latex by settings.latexRenderer.collectAsStateWithLifecycle(LatexRenderer.KATEX)
     val inlineArtifacts by settings.inlineArtifactPrefs.collectAsStateWithLifecycle(InlineArtifactPrefs())
@@ -188,6 +190,7 @@ private fun rememberSharedChatDisplay(): SharedChatDisplay {
         chatLayoutStyle = layout,
         showAvatars = avatars,
         showBubbles = bubbles,
+        bubbleMode = bubbleMode,
         showImageDescriptions = imageDescriptions,
         useKatex = latex == LatexRenderer.KATEX,
         inlineArtifactPrefs = inlineArtifacts,

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.garfiec.librechat.core.common.ChatLayoutConstants
 import com.garfiec.librechat.core.model.Attachment
 import com.garfiec.librechat.core.model.media.IconSource
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.feature.chat.resources.*
 import com.garfiec.librechat.feature.chat.util.MessageNode
 import com.garfiec.librechat.feature.chat.util.withPreviews
@@ -59,6 +60,7 @@ fun SecondaryMessageList(
     chatLayoutStyle: String = ChatLayoutConstants.THREAD,
     showAvatars: Boolean = true,
     showBubbles: Boolean = false,
+    bubbleMode: MessageBubbleMode = MessageBubbleMode.BOTH,
     useKatex: Boolean = false,
     bottomContentPadding: Dp = 160.dp,
     /** Where the jump-to-bottom button floats, as in [MessageList]. */
@@ -83,6 +85,8 @@ fun SecondaryMessageList(
     val replyLength = { streamingContent().length }
     // Parsed once per list; `contentType` runs on every measure pass.
     val wakeups = remember(displayMessages) { wakeupsByMessageId(displayMessages) }
+    val assistantBubbles = showBubbles && bubbleMode.appliesTo(isUser = false)
+    val userBubbles = showBubbles && bubbleMode.appliesTo(isUser = true)
 
     ClearExpansionStatesAfterReply(isStreaming, ExpansionPane.SECONDARY)
 
@@ -176,14 +180,14 @@ fun SecondaryMessageList(
                         showImageDescriptions = showImageDescriptions,
                         chatLayoutStyle = chatLayoutStyle,
                         showAvatars = showAvatars,
-                        showBubbles = showBubbles,
+                        showBubbles = if (node.message.isCreatedByUser) userBubbles else assistantBubbles,
                         avatar = node.avatar,
                         useKatex = useKatex,
                     )
                     if (stoppedReply?.messageId == node.message.messageId) {
                         StoppedReplyFooter(
                             action = stoppedReply,
-                            modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                            modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                         )
                     }
                     }
@@ -211,7 +215,7 @@ fun SecondaryMessageList(
                                 fontSizeMultiplier = fontSizeMultiplier,
                                 chatLayoutStyle = chatLayoutStyle,
                                 showAvatars = showAvatars,
-                                showBubbles = showBubbles,
+                                showBubbles = assistantBubbles,
                                 useKatex = useKatex,
                             )
                         }
@@ -226,7 +230,7 @@ fun SecondaryMessageList(
                             CompositionLocalProvider(LocalExpansionScope provides replyScope) {
                                 StreamingToolCallCard(
                                     toolCall = toolCall,
-                                    modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                                    modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                                     baseUrl = baseUrl,
                                     streamingAttachments = streamingWorkspace.inline,
                                     sandboxStarting = toolCall.id in sandboxStartingToolCallIds,
@@ -244,7 +248,7 @@ fun SecondaryMessageList(
                                     changes = streamingWorkspace.changes,
                                     baseUrl = baseUrl,
                                     stateKey = "secondary_streaming",
-                                    modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
+                                    modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
                                     live = true,
                                 )
                             }

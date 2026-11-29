@@ -76,6 +76,7 @@ private fun ChatAppearanceHost() {
             onHeaderContent = { state = state.copy(headerContent = it) },
             onHeaderAlignment = { state = state.copy(headerAlignment = it) },
             onShowBubbles = { state = state.copy(showBubbles = it) },
+            onBubbleMode = { state = state.copy(bubbleMode = it) },
             onShowAvatars = { state = state.copy(showAvatars = it) },
         ),
     )

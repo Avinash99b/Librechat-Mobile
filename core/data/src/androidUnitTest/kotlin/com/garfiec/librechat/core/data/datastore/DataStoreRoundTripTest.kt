@@ -20,6 +20,7 @@ import com.garfiec.librechat.core.model.ModelRef
 import com.garfiec.librechat.core.model.preferences.ArtifactDisplayMode
 import com.garfiec.librechat.core.model.preferences.ChatFontSize
 import com.garfiec.librechat.core.model.preferences.LatexRenderer
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.model.preferences.ThemeMode
 import com.garfiec.librechat.core.model.preferences.UploadRoutingMode
 import com.garfiec.librechat.core.model.prefetch.PrefetchDepth
@@ -167,6 +168,7 @@ class DataStoreRoundTripTest {
         assertThat(store.latexRenderer.first()).isEqualTo(LatexRenderer.KATEX)
         assertThat(store.showAvatars.first()).isTrue()
         assertThat(store.showBubbles.first()).isFalse()
+        assertThat(store.bubbleMode.first()).isEqualTo(MessageBubbleMode.BOTH)
         assertThat(store.selectedLanguage.first()).isEqualTo("system")
         assertThat(store.sttOnDevice.first()).isTrue()
         assertThat(store.sttEndOfSpeech.first()).isFalse()
@@ -271,6 +273,11 @@ class DataStoreRoundTripTest {
 
         store.setChatFontSize(ChatFontSize.SMALL)
         assertThat(store.chatFontSize.first()).isEqualTo(ChatFontSize.SMALL)
+
+        store.setBubbleMode(MessageBubbleMode.ASSISTANT)
+        assertThat(store.bubbleMode.first()).isEqualTo(MessageBubbleMode.ASSISTANT)
+        store.setBubbleMode(MessageBubbleMode.USER)
+        assertThat(store.bubbleMode.first()).isEqualTo(MessageBubbleMode.USER)
     }
 
     @Test

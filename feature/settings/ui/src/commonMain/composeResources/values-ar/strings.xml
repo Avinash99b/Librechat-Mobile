@@ -287,6 +287,11 @@
     <string name="chat_layout_two_sided_desc">رسائل المستخدم على اليمين والوكيل على اليسار</string>
     <string name="show_bubbles">إظهار الفقاعات</string>
     <string name="show_bubbles_desc">إضافة خلفيات فقاعية دائرية للرسائل</string>
+    <string name="bubble_mode">الفقاعات لـ</string>
+    <string name="bubble_mode_desc">اختر من تحصل رسائله على خلفية فقاعية عند تفعيل الفقاعات.</string>
+    <string name="bubble_mode_both">كلاهما</string>
+    <string name="bubble_mode_assistant">المساعد</string>
+    <string name="bubble_mode_user">المستخدم</string>
     <string name="show_avatars">إظهار الصور الرمزية</string>
     <string name="show_avatars_desc">عرض الصور الرمزية للمستخدم والوكيل بجوار الرسائل</string>
     <string name="starred_models_title">النماذج المميزة بنجمة</string>

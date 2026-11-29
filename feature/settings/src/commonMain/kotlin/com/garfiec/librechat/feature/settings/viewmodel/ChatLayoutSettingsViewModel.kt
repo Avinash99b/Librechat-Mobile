@@ -6,6 +6,7 @@ import com.garfiec.librechat.core.data.datastore.SettingsDataStore
 import com.garfiec.librechat.core.model.preferences.ChatFontSize
 import com.garfiec.librechat.core.model.preferences.ChatHeaderAlignment
 import com.garfiec.librechat.core.model.preferences.ChatHeaderContent
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -19,14 +20,15 @@ class ChatLayoutSettingsViewModel(
 
     val uiState: StateFlow<ChatLayoutSettingsUiState> = combine(
         settingsDataStore.chatLayoutStyle,
-        settingsDataStore.showBubbles,
+        combine(settingsDataStore.showBubbles, settingsDataStore.bubbleMode, ::Pair),
         settingsDataStore.showAvatars,
         settingsDataStore.chatFontSize,
         combine(settingsDataStore.chatHeaderContent, settingsDataStore.chatHeaderAlignment, ::Pair),
-    ) { layoutStyle, showBubbles, showAvatars, fontSize, (headerContent, headerAlignment) ->
+    ) { layoutStyle, (showBubbles, bubbleMode), showAvatars, fontSize, (headerContent, headerAlignment) ->
         ChatLayoutSettingsUiState(
             layoutStyle = layoutStyle,
             showBubbles = showBubbles,
+            bubbleMode = bubbleMode,
             showAvatars = showAvatars,
             fontSize = fontSize,
             headerContent = headerContent,
@@ -40,6 +42,10 @@ class ChatLayoutSettingsViewModel(
 
     fun setShowBubbles(show: Boolean) {
         viewModelScope.launch { settingsDataStore.setShowBubbles(show) }
+    }
+
+    fun setBubbleMode(mode: MessageBubbleMode) {
+        viewModelScope.launch { settingsDataStore.setBubbleMode(mode) }
     }
 
     fun setShowAvatars(show: Boolean) {

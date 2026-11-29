@@ -9,6 +9,7 @@ import com.garfiec.librechat.core.model.preferences.ContextBarPlacement
 import com.garfiec.librechat.core.model.preferences.DuringRunAction
 import com.garfiec.librechat.core.model.preferences.InlineArtifactPrefs
 import com.garfiec.librechat.core.model.preferences.LatexRenderer
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 import com.garfiec.librechat.core.model.preferences.StarredModelsDisplay
 import com.garfiec.librechat.core.model.preferences.WebSearchPreference
 import com.garfiec.librechat.core.model.usage.ContextDetailPreset
@@ -77,6 +78,8 @@ data class ChatPreferences(
     val chatLayoutStyle: String = ChatLayoutConstants.THREAD,
     val showAvatars: Boolean = true,
     val showBubbles: Boolean = false,
+    /** Which speakers get a bubble while [showBubbles] is on (Settings → Chat appearance). */
+    val bubbleMode: MessageBubbleMode = MessageBubbleMode.BOTH,
     val latexRenderer: LatexRenderer = LatexRenderer.KATEX,
     val autoSendAfterStt: Boolean = false,
     val sttEngine: String = "",

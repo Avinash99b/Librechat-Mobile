@@ -5,12 +5,15 @@ import com.garfiec.librechat.core.common.ChatLayoutConstants
 import com.garfiec.librechat.core.model.preferences.ChatFontSize
 import com.garfiec.librechat.core.model.preferences.ChatHeaderAlignment
 import com.garfiec.librechat.core.model.preferences.ChatHeaderContent
+import com.garfiec.librechat.core.model.preferences.MessageBubbleMode
 
 @Immutable
 data class ChatLayoutSettingsUiState(
     /** [ChatLayoutConstants.THREAD] or [ChatLayoutConstants.TWO_SIDED]. */
     val layoutStyle: String = ChatLayoutConstants.THREAD,
     val showBubbles: Boolean = false,
+    /** Who gets a bubble while [showBubbles] is on; only meaningful then. */
+    val bubbleMode: MessageBubbleMode = MessageBubbleMode.BOTH,
     val showAvatars: Boolean = true,
     val fontSize: ChatFontSize = ChatFontSize.MEDIUM,
     val headerContent: ChatHeaderContent = ChatHeaderContent.TITLE,

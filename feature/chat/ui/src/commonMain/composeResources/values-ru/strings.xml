@@ -307,10 +307,6 @@
     <string name="image_generated">Изображение сгенерировано</string>
     <string name="cd_generated_image">Сгенерированное изображение</string>
 
-    <!-- Log content -->
-    <string name="cd_collapse_log">Свернуть %1$s</string>
-    <string name="cd_expand_log">Развернуть %1$s</string>
-
     <!-- Table dialog -->
     <string name="cd_expand_table">Развернуть таблицу</string>
     <string name="dialog_table">Таблица</string>
@@ -515,6 +511,12 @@
     <!-- Comparison mode -->
     <string name="keep_this_answer">Оставить этот ответ</string>
     <string name="reply_stopped">Остановлено</string>
+    <string name="tool_call_limit_title">Достигнут лимит вызовов инструментов за этот ход</string>
+    <string name="tool_call_limit_body">Агент использовал все шаги, доступные за один ход, поэтому остановился, не закончив. Всё, что выше, сохранено. Выберите, как продолжить.</string>
+    <string name="tool_call_limit_continue">Продолжить</string>
+    <string name="tool_call_limit_continue_prompt">Продолжай с того места, где остановился.</string>
+    <string name="tool_call_limit_answer">Ответить сейчас</string>
+    <string name="tool_call_limit_answer_prompt">Больше не используй инструменты и ответь сейчас на основе того, что у тебя уже есть. Кратко скажи, что ты не успел проверить.</string>
     <string name="action_continue_reply">Продолжить</string>
     <string name="action_keep_and_continue">Оставить и продолжить</string>
 
@@ -935,7 +937,6 @@
     <string name="artifact_library_change">Изменить</string>
     <string name="cd_code_block">Блок кода</string>
     <string name="cd_code_block_language">Блок кода %1$s</string>
-    <string name="log_output_title">Вывод журнала</string>
     <string name="cd_attached_image">Прикреплённое изображение</string>
     <string name="model_selector_search">Поиск моделей…</string>
     <string name="model_selector_my_agents">Мои агенты</string>
@@ -1109,6 +1110,7 @@
     <string name="code_approval_full_access">Полный доступ</string>
     <string name="code_approval_full_access_description">Правит файлы и выполняет команды; действуют ограничения песочницы</string>
     <string name="notice_queue_withdraw_refused">Не удалось отозвать это сообщение в очереди с сервера.</string>
+    <string name="notice_queue_withdraw_unconfirmed">Не удалось отозвать это сообщение в очереди.</string>
     <string name="notice_queue_withdraw_busy">Предыдущее сообщение ещё отзывается. Попробуйте ещё раз через минуту.</string>
     <string name="notice_queue_edit_overtaken">Это сообщение в очереди уже отправлено, поэтому ваше изменение не применено.</string>
     <string name="notice_queue_edit_waits_for_uploads">Дождитесь, пока вложения загрузятся, затем измените сообщение в очереди.</string>

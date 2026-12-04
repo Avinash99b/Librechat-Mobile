@@ -20,6 +20,8 @@ data class RegisterUiState(
     val registerError: RegisterError? = null,
     /** Where the screen goes once the account exists. */
     val outcome: RegisterOutcome? = null,
+    /** The access gateway refused the request: the screen goes back to the server screen's gate sign-in. */
+    val gateBlocked: Boolean = false,
     /** The server mails a verification link (`emailEnabled`); otherwise the new account is already verified. */
     val emailEnabled: Boolean = true,
     val emailLoginEnabled: Boolean = true,
@@ -29,7 +31,7 @@ data class RegisterUiState(
     val banner: Banner? = null,
 )
 
-enum class RegisterError { MissingFields, PasswordTooShort, PasswordMismatch, EmailTaken }
+enum class RegisterError { MissingFields, PasswordTooShort, PasswordMismatch, EmailTaken, Failed }
 
 sealed interface RegisterOutcome {
     /** The server mailed a verification link to [email]. */

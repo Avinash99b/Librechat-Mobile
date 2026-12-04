@@ -305,10 +305,6 @@
     <string name="image_generated">Imagen generada</string>
     <string name="cd_generated_image">Imagen generada</string>
 
-    <!-- Log content -->
-    <string name="cd_collapse_log">Contraer %1$s</string>
-    <string name="cd_expand_log">Expandir %1$s</string>
-
     <!-- Table dialog -->
     <string name="cd_expand_table">Expandir tabla</string>
     <string name="dialog_table">Tabla</string>
@@ -506,6 +502,12 @@
     <!-- Comparison mode -->
     <string name="keep_this_answer">Conservar esta respuesta</string>
     <string name="reply_stopped">Detenida</string>
+    <string name="tool_call_limit_title">Se alcanzó el límite de llamadas a herramientas en este turno</string>
+    <string name="tool_call_limit_body">El agente usó todos los pasos permitidos en un solo turno, así que se detuvo antes de terminar. Todo lo anterior está guardado. Elige cómo continuar.</string>
+    <string name="tool_call_limit_continue">Seguir</string>
+    <string name="tool_call_limit_continue_prompt">Sigue desde donde te quedaste.</string>
+    <string name="tool_call_limit_answer">Responder ahora</string>
+    <string name="tool_call_limit_answer_prompt">Deja de usar herramientas y responde ahora con lo que ya tienes. Di brevemente qué no pudiste terminar de comprobar.</string>
     <string name="action_continue_reply">Continuar</string>
     <string name="action_keep_and_continue">Conservar y continuar</string>
 
@@ -917,7 +919,6 @@
     <string name="artifact_library_change">Cambiar</string>
     <string name="cd_code_block">Bloque de código</string>
     <string name="cd_code_block_language">Bloque de código %1$s</string>
-    <string name="log_output_title">Salida del registro</string>
     <string name="cd_attached_image">Imagen adjunta</string>
     <string name="model_selector_search">Buscar modelos…</string>
     <string name="model_selector_my_agents">Mis agentes</string>
@@ -1084,6 +1085,7 @@
     <string name="code_approval_full_access">Acceso total</string>
     <string name="code_approval_full_access_description">Edita y ejecuta comandos; se aplican los límites del sandbox</string>
     <string name="notice_queue_withdraw_refused">No se pudo retirar este mensaje en cola del servidor.</string>
+    <string name="notice_queue_withdraw_unconfirmed">No se pudo retirar este mensaje en cola.</string>
     <string name="notice_queue_withdraw_busy">Todavía se está retirando el mensaje anterior. Inténtalo de nuevo en un momento.</string>
     <string name="notice_queue_edit_overtaken">Ese mensaje en cola ya se envió, así que tu edición no se aplicó.</string>
     <string name="notice_queue_edit_waits_for_uploads">Espera a que terminen tus archivos adjuntos y luego edita el mensaje en cola.</string>

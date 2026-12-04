@@ -1,6 +1,8 @@
 package com.garfiec.librechat.feature.auth.viewmodel
 
+import com.garfiec.librechat.core.common.result.AccessGatewayException
 import com.garfiec.librechat.core.common.result.ApiException
+import com.garfiec.librechat.core.common.result.FailureKind
 import com.garfiec.librechat.core.common.result.Result
 import com.garfiec.librechat.core.data.datastore.ServerDataStore
 import com.garfiec.librechat.core.data.repository.AccountSwitcher
@@ -127,6 +129,19 @@ class SsoLoginViewModelTest {
     }
 
     @Test
+    fun `a token exchange the access gateway refuses goes back to the gate instead of an error`() = runTest {
+        coEvery { authRepository.loginWithOAuthToken(AuthCookies(TOKEN)) } returns
+            Result.Error(AccessGatewayException(), "gateway", FailureKind.AccessGateway)
+        val viewModel = createViewModel()
+
+        viewModel.onTokenCapture(AuthCookies(TOKEN))
+        advanceUntilIdle()
+
+        assertThat(viewModel.uiState.value.gateBlocked).isTrue()
+        assertThat(viewModel.uiState.value.error).isNull()
+    }
+
+    @Test
     fun `a rejected token with no message leaves the wording to the screen`() = runTest {
         coEvery { authRepository.loginWithOAuthToken(AuthCookies(TOKEN)) } returns Result.Error(message = null)
         val viewModel = createViewModel()
@@ -181,6 +196,33 @@ class SsoLoginViewModelTest {
 
         assertThat(viewModel.uiState.value.error).isEqualTo(SsoLoginError.CaptureFailed)
         coVerify(exactly = 0) { authRepository.loginWithOAuthToken(any()) }
+    }
+
+    @Test
+    fun `a gateway block fails with the gateway error`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.onGatewayBlocked()
+        advanceUntilIdle()
+
+        assertThat(viewModel.uiState.value.error).isEqualTo(SsoLoginError.GatewayBlocked)
+        coVerify(exactly = 0) { authRepository.loginWithOAuthToken(any()) }
+    }
+
+    @Test
+    fun `a late gateway block does not clobber a completed sign-in`() = runTest {
+        coEvery { authRepository.loginWithOAuthToken(AuthCookies(TOKEN)) } returns Result.Success(user)
+        val viewModel = createViewModel()
+
+        viewModel.onTokenCapture(AuthCookies(TOKEN))
+        advanceUntilIdle()
+        viewModel.onGatewayBlocked()
+        advanceUntilIdle()
+
+        with(viewModel.uiState.value) {
+            assertThat(isLoggedIn).isTrue()
+            assertThat(error).isNull()
+        }
     }
 
     @Test

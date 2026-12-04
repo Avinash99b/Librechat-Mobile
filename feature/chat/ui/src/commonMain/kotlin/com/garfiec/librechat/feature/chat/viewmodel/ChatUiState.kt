@@ -79,6 +79,7 @@ import com.garfiec.librechat.feature.chat.util.skillPickRules
 import com.garfiec.librechat.feature.chat.util.stoppedReplyId
 import com.garfiec.librechat.feature.chat.util.summary
 import com.garfiec.librechat.feature.chat.util.thinkingChip
+import com.garfiec.librechat.feature.chat.util.toolCallLimitReplyId
 import com.garfiec.librechat.feature.chat.util.webSearchRoute
 
 /**
@@ -117,7 +118,10 @@ data class ChatUiState(
      */
     val settingChips: SettingChips = SettingChips.EMPTY,
     val conversation: ConversationMetaState = ConversationMetaState(),
+    /** The notice on screen; [queuedNotices] wait behind it. Write it, never the tail: see `reconcileNotices`. */
     val error: String? = null,
+    /** Notices waiting behind [error], oldest first. Empty whenever [error] is null. */
+    val queuedNotices: List<String> = emptyList(),
     // Model comparison state
     val comparisonState: ComparisonState = ComparisonState(),
     /** The composer's attached-machine workspace row; written only by `CodeWorkspaceDelegate`. */
@@ -1197,6 +1201,15 @@ data class ChatUiState(
             availableModels.isNotEmpty()
         }
 }
+
+/** The latest reply that hit the agent's tool-call limit, which the chat puts a notice under ([toolCallLimitReplyId]). */
+val ChatUiState.toolCallLimitReplyId: String?
+    get() = toolCallLimitReplyId(
+        displayMessages = displayMessages,
+        isStreaming = isStreaming,
+        hasPendingAction = pendingAction != null,
+        runStatusSettled = runStatusSettled,
+    )
 
 /** Where the composer's send routes while a reply is generating. See [ChatUiState.duringRunSendTarget]. */
 enum class DuringRunSendTarget {

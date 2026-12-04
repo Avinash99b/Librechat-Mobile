@@ -32,6 +32,12 @@
     <string name="register_error_password_too_short">Пароль должен содержать не менее %1$d символов.</string>
     <string name="register_error_password_mismatch">Пароли не совпадают.</string>
     <string name="register_error_email_taken">Аккаунт с этим адресом уже существует. Войдите в него.</string>
+    <string name="register_error_failed">Не удалось зарегистрироваться.</string>
+    <string name="forgot_error_missing_email">Введите эл. почту.</string>
+    <string name="forgot_error_failed">Не удалось отправить письмо для сброса. Проверьте подключение и повторите попытку.</string>
+    <string name="reset_error_missing_password">Введите новый пароль.</string>
+    <string name="reset_error_invalid_link">Эта ссылка для сброса недействительна. Запросите новую.</string>
+    <string name="reset_error_failed">Не удалось сбросить пароль. Возможно, срок действия ссылки истёк.</string>
     <string name="confirm_password_label">Подтвердите пароль</string>
     <string name="sign_up">Зарегистрироваться</string>
     <string name="have_account_sign_in">Уже есть аккаунт? Войти</string>
@@ -178,4 +184,16 @@
     <string name="gate_setup_guide">Руководство по настройке для администраторов</string>
     <string name="gate_client_id_label">ID клиента Authelia</string>
     <string name="gate_page_close">Закрыть</string>
+    <!-- Server URL errors -->
+    <string name="server_url_error_empty">Введите URL сервера</string>
+    <string name="server_url_error_unreachable">Не удалось связаться с сервером. Проверьте URL и подключение.</string>
+    <string name="server_url_error_timeout">Время ожидания подключения истекло. Проверьте URL и повторите попытку.</string>
+    <string name="server_url_error_tls">Сертификат безопасности этого сервера отклонён: это устройство ему не доверяет, срок его действия истёк или он выдан для другого адреса. Если сервер использует частный центр сертификации, установите сертификат этого центра на это устройство.</string>
+    <string name="server_url_error_cleartext">iOS требует https:// для этого адреса. Используйте https либо локальный IP-адрес или имя .local сервера.</string>
+    <string name="server_url_error_access_gateway">Шлюз доступа вашего сервера отклонил этот запрос. Проверьте заголовки шлюза в разделе «Дополнительно».</string>
+    <string name="server_url_error_not_librechat">Похоже, это не сервер LibreChat</string>
+    <string name="server_url_error_server_error">Ошибка сервера. Повторите попытку позже.</string>
+    <string name="server_url_error_redirect_loop">Этот адрес перенаправляет слишком много раз.</string>
+    <string name="server_url_error_add_account_failed">Не удалось начать добавление аккаунта. Повторите попытку.</string>
+    <string name="server_url_error_generic">Не удалось подключиться к серверу</string>
 </resources>

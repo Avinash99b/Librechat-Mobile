@@ -311,10 +311,6 @@
     <string name="image_generated">تم إنشاء الصورة</string>
     <string name="cd_generated_image">صورة مُنشأة</string>
 
-    <!-- Log content -->
-    <string name="cd_collapse_log">طي %1$s</string>
-    <string name="cd_expand_log">توسيع %1$s</string>
-
     <!-- Table dialog -->
     <string name="cd_expand_table">توسيع الجدول</string>
     <string name="dialog_table">جدول</string>
@@ -527,6 +523,12 @@
     <!-- Comparison mode -->
     <string name="keep_this_answer">الاحتفاظ بهذه الإجابة</string>
     <string name="reply_stopped">تم الإيقاف</string>
+    <string name="tool_call_limit_title">تم بلوغ حد استدعاءات الأدوات لهذه الجولة</string>
+    <string name="tool_call_limit_body">استخدم الوكيل كل الخطوات المسموح بها في جولة واحدة، لذا توقف قبل أن ينتهي. كل ما سبق محفوظ. اختر كيف تتابع.</string>
+    <string name="tool_call_limit_continue">متابعة</string>
+    <string name="tool_call_limit_continue_prompt">تابع من حيث توقفت.</string>
+    <string name="tool_call_limit_answer">أجب الآن</string>
+    <string name="tool_call_limit_answer_prompt">توقف عن استخدام الأدوات وأجب الآن بما لديك بالفعل. اذكر باختصار ما لم تتمكن من إكمال التحقق منه.</string>
     <string name="action_continue_reply">متابعة</string>
     <string name="action_keep_and_continue">الاحتفاظ والمتابعة</string>
 
@@ -963,7 +965,6 @@
     <string name="artifact_library_change">تغيير</string>
     <string name="cd_code_block">كتلة شيفرة</string>
     <string name="cd_code_block_language">كتلة شيفرة %1$s</string>
-    <string name="log_output_title">مخرجات السجل</string>
     <string name="cd_attached_image">صورة مرفقة</string>
     <string name="model_selector_search">البحث عن النماذج…</string>
     <string name="model_selector_my_agents">وكلائي</string>
@@ -1147,6 +1148,7 @@
     <string name="code_approval_full_access">وصول كامل</string>
     <string name="code_approval_full_access_description">يعدّل ويشغّل الأوامر؛ تنطبق حدود بيئة العزل</string>
     <string name="notice_queue_withdraw_refused">تعذّر سحب هذه الرسالة في قائمة الانتظار من الخادم.</string>
+    <string name="notice_queue_withdraw_unconfirmed">تعذّر سحب هذه الرسالة في قائمة الانتظار.</string>
     <string name="notice_queue_withdraw_busy">لا يزال سحب الرسالة السابقة جاريًا. حاول مرة أخرى بعد قليل.</string>
     <string name="notice_queue_edit_overtaken">أُرسلت الرسالة في قائمة الانتظار بالفعل، لذا لم يُطبَّق تعديلك.</string>
     <string name="notice_queue_edit_waits_for_uploads">انتظر حتى تكتمل مرفقاتك، ثم عدّل الرسالة في قائمة الانتظار.</string>

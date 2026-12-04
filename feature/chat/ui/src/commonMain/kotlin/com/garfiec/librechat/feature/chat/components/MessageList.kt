@@ -111,6 +111,8 @@ fun MessageList(
     canResubmit: Boolean = true,
     /** The cut-short reply's chip ([StoppedReplyFooter]), under that reply; null shows none. */
     stoppedReply: StoppedReplyAction? = null,
+    /** The tool-call-limit notice ([ToolCallLimitNotice]), under that reply; null shows none. */
+    toolCallLimitNotice: ToolCallLimitNoticeAction? = null,
     /**
      * Hides every message action except Copy and branch switching, whatever callbacks are passed.
      */
@@ -793,6 +795,12 @@ fun MessageList(
                         StoppedReplyFooter(
                             action = stoppedReply,
                             modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, assistantBubbles),
+                        )
+                    }
+                    if (resubmit && toolCallLimitNotice?.messageId == node.message.messageId) {
+                        ToolCallLimitNotice(
+                            action = toolCallLimitNotice,
+                            modifier = Modifier.streamingContentColumnPadding(chatLayoutStyle, showAvatars, showBubbles),
                         )
                     }
                     }

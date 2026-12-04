@@ -1,6 +1,8 @@
 package com.garfiec.librechat.feature.auth.viewmodel
 
+import com.garfiec.librechat.core.common.result.AccessGatewayException
 import com.garfiec.librechat.core.common.result.ApiException
+import com.garfiec.librechat.core.common.result.FailureKind
 import com.garfiec.librechat.core.common.result.Result
 import com.garfiec.librechat.core.data.datastore.ServerDataStore
 import com.garfiec.librechat.core.data.repository.AccountSwitcher
@@ -284,7 +286,23 @@ class RegisterViewModelTest {
     }
 
     @Test
-    fun `registration failure with null message uses default`() = runTest {
+    fun `a registration the access gateway refuses goes back to the gate instead of an error`() = runTest {
+        coEvery { authRepository.register(any(), any(), any(), any()) } returns
+            Result.Error(AccessGatewayException(), "gateway", FailureKind.AccessGateway)
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        fillValidFields()
+        viewModel.register()
+        advanceUntilIdle()
+
+        assertThat(viewModel.uiState.value.gateBlocked).isTrue()
+        assertThat(viewModel.uiState.value.error).isNull()
+        assertThat(viewModel.uiState.value.registerError).isNull()
+    }
+
+    @Test
+    fun `registration failure with null message is worded by the screen`() = runTest {
         coEvery {
             authRepository.register(any(), any(), any(), any())
         } returns Result.Error(message = null)
@@ -296,7 +314,8 @@ class RegisterViewModelTest {
         viewModel.register()
         advanceUntilIdle()
 
-        assertThat(viewModel.uiState.value.error).isEqualTo("Registration failed")
+        assertThat(viewModel.uiState.value.registerError).isEqualTo(RegisterError.Failed)
+        assertThat(viewModel.uiState.value.error).isNull()
     }
 
     @Test

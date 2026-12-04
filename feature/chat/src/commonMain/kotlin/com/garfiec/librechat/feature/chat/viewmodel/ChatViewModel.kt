@@ -387,7 +387,7 @@ class ChatViewModel(
         repository = codeRunRepository,
         conversationId = { _uiState.value.conversationId },
         isTemporary = { _uiState.value.isTemporaryChat },
-        onRunFailed = { _uiState.update { it.copy(error = ChatNotice.RUN_CODE_FAILED.marker()) } },
+        onRunFailed = { stateHandle.update { copy(error = ChatNotice.RUN_CODE_FAILED.marker()) } },
     )
 
     /** What the chat screen lends its replies' code blocks (`LocalCodeRunHost`), behind RUN_CODE. */
@@ -1010,7 +1010,7 @@ class ChatViewModel(
                 }
                 handoff.skillsToggle?.let { skillsToggleDelegate.seed(conversationId, it) }
                 if (handoff.sentWithoutWorkspaceNotice) {
-                    _uiState.update { it.copy(error = ChatNotice.CODE_WORKSPACE_SENT_WITHOUT.marker()) }
+                    stateHandle.update { copy(error = ChatNotice.CODE_WORKSPACE_SENT_WITHOUT.marker()) }
                 }
                 // Chips the first send held back stay staged here, still saying why.
                 if (handoff.stagedManualSkills.isNotEmpty()) {
@@ -1295,15 +1295,15 @@ class ChatViewModel(
         viewModelScope.launch {
             val endpointsResult = configRepository.fetchEndpoints()
             if (endpointsResult is Result.Error) {
-                _uiState.update {
-                    it.copy(error = endpointsResult.message ?: "Could not load endpoint configuration")
+                stateHandle.update {
+                    copy(error = endpointsResult.message ?: "Could not load endpoint configuration")
                 }
                 return@launch
             }
             val modelsResult = configRepository.fetchModels()
             if (modelsResult is Result.Error) {
-                _uiState.update {
-                    it.copy(error = modelsResult.message ?: "Could not load available models")
+                stateHandle.update {
+                    copy(error = modelsResult.message ?: "Could not load available models")
                 }
             }
         }
@@ -1466,15 +1466,17 @@ class ChatViewModel(
             return
         }
         val text = _uiState.value.inputText.trim()
+        // Read at fire time, not from [text]: the field stays editable while the send waits.
         uploadIntakeDelegate.withUploadGate(text) {
-            sendReadinessDelegate.runWhenSendReady { sendDispatchDelegate.sendNow(it) }
+            sendReadinessDelegate.runWhenSendReady { sendDispatchDelegate.sendNow(_uiState.value.inputText.trim()) }
         }
     }
 
     /**
-     * An MCP App's approved `ui/message`: sends only [text] as a new user turn and leaves the
-     * composer as it is. Refused (false) while a reply runs, or before a run can start, as web's
-     * `ask` refuses; once it returns true the turn is the chat's and a later App abort can't undo it.
+     * An MCP App's approved `ui/message` or a tool-call-limit notice's prompt: sends only [text] as a
+     * new user turn and leaves the composer as it is. Refused (false) while a reply runs, or before a
+     * run can start, as web's `ask` refuses; once it returns true the turn is the chat's and a later
+     * App abort can't undo it.
      */
     override fun sendAppMessage(text: String): Boolean {
         val state = _uiState.value
@@ -1492,7 +1494,9 @@ class ChatViewModel(
         if (!_uiState.value.isStreaming) return
         if (_uiState.value.conversationId == null) return
         val text = _uiState.value.inputText.trim()
-        uploadIntakeDelegate.withUploadGate(text) { queueOrchestrationDelegate.enqueueNow(it) }
+        uploadIntakeDelegate.withUploadGate(text) {
+            queueOrchestrationDelegate.enqueueNow(_uiState.value.inputText.trim())
+        }
     }
 
     /**
@@ -1807,7 +1811,7 @@ class ChatViewModel(
             // The user picked a reason and may have typed up to 1024 characters. There is no
             // optimistic state, so a dropped submission leaves an empty thumb and no explanation.
             if (result is Result.Error) {
-                _uiState.update { it.copy(error = result.message ?: "Could not save your feedback") }
+                stateHandle.update { copy(error = result.message ?: "Could not save your feedback") }
             } else {
                 conversationLoadDelegate.reloadIfTemporary(conversationId)
             }
@@ -1983,11 +1987,17 @@ class ChatViewModel(
     /** Backs [com.garfiec.librechat.feature.chat.components.LocalAttachmentDownloader]; see [ChatConfigDelegate.downloadFileBytes]. */
     override suspend fun downloadFileBytes(attachment: Attachment): ByteArray? = chatConfigDelegate.downloadFileBytes(attachment)
 
+    /** Dismisses the notice on screen; the next queued one takes its place. */
     override fun dismissError() {
-        Diag.d(tag = NOTICE_TAG, attrs = mapOf("notice" to noticeLabel(_uiState.value.error))) {
+        _uiState.value.error?.let(::dismissNotice)
+    }
+
+    /** Dismisses [shown], so a snackbar whose notice was already replaced dismisses nothing else. */
+    fun dismissNotice(shown: String) {
+        Diag.d(tag = NOTICE_TAG, attrs = mapOf("notice" to noticeLabel(shown))) {
             "dismissError on ${_uiState.value.conversationId ?: "landing"}"
         }
-        _uiState.update { it.copy(error = null) }
+        stateHandle.retractNotice(shown)
     }
 
     // ── Code workspace row (attached machines) ──────────────────────────────
@@ -2195,7 +2205,7 @@ class ChatViewModel(
     // Presets and prompts
     override fun savePreset(name: String) = presetPromptDelegate.savePreset(name)
     override fun loadPreset(displayData: PresetDisplayData) = presetPromptDelegate.loadPreset(displayData)
-    override fun reloadPresetsIfFailed() = presetPromptDelegate.reloadPresetsIfFailed()
+    override fun refreshPresets() = presetPromptDelegate.refreshPresets()
     override fun deletePreset(presetId: String) = presetPromptDelegate.deletePreset(presetId)
     fun editPreset(preset: Preset) = presetPromptDelegate.editPreset(preset)
     fun handleSlashCommand(displayData: PromptMentionDisplayData) = presetPromptDelegate.handleSlashCommand(displayData)

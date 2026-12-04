@@ -211,7 +211,7 @@ class NavHostViewModel(
         // Undispatched so the in-flight flag is set before this returns: a second tap sees it.
         viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
             termsRequirement.decline(
-                revoke = authRepository::revokeActiveSession,
+                revoke = { authRepository.revokeActiveSession(latchExpiryReport = true) },
                 // Skipped when an expiry already ended it or a failover moved off the declining account.
                 endSession = {
                     endActiveSessionForSignIn { _isLoggedIn.value && activeAccountId() == declining }
@@ -424,8 +424,7 @@ class NavHostViewModel(
                 // account's agent/tool config into a resume on this one.
                 resumePinStore.clear()
                 // Reseed the in-memory config from the (already-flipped) server's own srv:-keyed
-                // cache — warm on switch-back — instead of clear(), which would wipe every server's
-                // disk cache.
+                // cache; other servers' caches stay for their retained accounts.
                 configRepository.reloadForActiveServer()
                 if (transition is AccountTransition.Switched) {
                     // The switch path never runs the login-side session machinery

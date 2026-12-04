@@ -233,6 +233,25 @@ class CodeWorkspaceDelegateTest {
     }
 
     @Test
+    fun `a backgrounded chat reads no machine status until it returns`() {
+        val poll = TestScope(UnconfinedTestDispatcher())
+        val clock = object : Clock {
+            override fun now() = Instant.fromEpochMilliseconds(poll.testScheduler.currentTime)
+        }
+        val environments = FakeEnvironments(ready(switchboard))
+        withDelegate(state(), environments, scope = poll, clock = clock) { _, delegate ->
+            assertThat(environments.statusCalls).isEqualTo(1)
+            poll.testScheduler.advanceTimeBy(9_500)
+            delegate.onForeground(false)
+            assertThat(environments.statusCalls).isEqualTo(1)
+            poll.testScheduler.advanceTimeBy(60_000)
+            assertThat(environments.statusCalls).isEqualTo(1)
+            delegate.onForeground(true)
+            assertThat(environments.statusCalls).isEqualTo(2)
+        }
+    }
+
+    @Test
     fun `a machine that answered 404 is gone and sends no workspace`() {
         val gone = Result.Error(exception = ApiException(statusCode = 404, message = "not found"))
         withDelegate(state(), FakeEnvironments(gone)) { _, delegate ->
@@ -512,6 +531,28 @@ class CodeWorkspaceDelegateTest {
             delegate.refresh()
             assertThat(flow.value.codeWorkspace.confirming).isNull()
             assertThat(delegate.submissionForSend()).isEqualTo(CodeWorkspaceSubmission.NONE)
+        }
+    }
+
+    @Test
+    fun `a failed turn queued behind a notice still holds the send`() {
+        val environments = FakeEnvironments(ready(switchboard), saved = Result.Error())
+        withDelegate(state(), environments) { flow, delegate ->
+            assertThat(delegate.submissionForSend()?.mode).isEqualTo(CodeEnvironmentMode.ATTACHED)
+            flow.update {
+                it.copy(
+                    conversation = it.conversation.copy(conversationId = "c1"),
+                    content = MessagesState(isStreaming = true),
+                )
+            }
+            flow.update {
+                it.copy(
+                    content = MessagesState(isStreaming = false),
+                    error = ChatNotice.QUEUE_RESTORED_TO_COMPOSER.marker(),
+                    queuedNotices = listOf("boom"),
+                )
+            }
+            assertThat(flow.value.codeWorkspace.confirming).isEqualTo(CodeConfirming.FAILED)
         }
     }
 

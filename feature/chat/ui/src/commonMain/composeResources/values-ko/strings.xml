@@ -301,10 +301,6 @@
     <string name="image_generated">이미지 생성됨</string>
     <string name="cd_generated_image">생성된 이미지</string>
 
-    <!-- Log content -->
-    <string name="cd_collapse_log">%1$s 접기</string>
-    <string name="cd_expand_log">%1$s 펼치기</string>
-
     <!-- Table dialog -->
     <string name="cd_expand_table">표 펼치기</string>
     <string name="dialog_table">표</string>
@@ -497,6 +493,12 @@
     <!-- Comparison mode -->
     <string name="keep_this_answer">이 답변 유지</string>
     <string name="reply_stopped">중지됨</string>
+    <string name="tool_call_limit_title">이번 턴의 도구 호출 한도에 도달했습니다</string>
+    <string name="tool_call_limit_body">에이전트가 한 턴에 허용된 단계를 모두 사용해 완료하기 전에 멈췄습니다. 위의 내용은 모두 저장되어 있습니다. 계속할 방법을 선택하세요.</string>
+    <string name="tool_call_limit_continue">계속하기</string>
+    <string name="tool_call_limit_continue_prompt">멈춘 곳에서 계속해 줘.</string>
+    <string name="tool_call_limit_answer">지금 답변</string>
+    <string name="tool_call_limit_answer_prompt">도구 사용을 멈추고 지금까지 얻은 정보로 바로 답변해 줘. 끝까지 확인하지 못한 점은 간단히 알려 줘.</string>
     <string name="action_continue_reply">계속하기</string>
     <string name="action_keep_and_continue">유지하고 계속하기</string>
 
@@ -893,7 +895,6 @@
     <string name="artifact_library_change">변경</string>
     <string name="cd_code_block">코드 블록</string>
     <string name="cd_code_block_language">%1$s 코드 블록</string>
-    <string name="log_output_title">로그 출력</string>
     <string name="cd_attached_image">첨부된 이미지</string>
     <string name="model_selector_search">모델 검색…</string>
     <string name="model_selector_my_agents">내 에이전트</string>
@@ -1052,6 +1053,7 @@
     <string name="code_approval_full_access">전체 액세스</string>
     <string name="code_approval_full_access_description">편집하고 명령을 실행합니다. 샌드박스 제한은 적용됩니다</string>
     <string name="notice_queue_withdraw_refused">대기 중인 메시지를 서버에서 철회하지 못했습니다.</string>
+    <string name="notice_queue_withdraw_unconfirmed">대기 중인 메시지를 철회하지 못했습니다.</string>
     <string name="notice_queue_withdraw_busy">이전 메시지를 아직 철회하는 중입니다. 잠시 후 다시 시도하세요.</string>
     <string name="notice_queue_edit_overtaken">대기 중인 메시지가 이미 전송되어 수정 내용이 적용되지 않았습니다.</string>
     <string name="notice_queue_edit_waits_for_uploads">첨부 파일 처리가 끝난 뒤 대기 중인 메시지를 수정하세요.</string>

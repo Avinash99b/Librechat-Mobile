@@ -240,7 +240,7 @@ class QueueOrchestrationDelegate(
         // address to withdraw (its POST unanswered or unconfirmed) could never be committed, so it
         // is refused now rather than after the user has typed. Same refusal the × gives.
         if (!item.isWithdrawable()) {
-            reportWithdrawRefused()
+            reportWithdrawRefused(item)
             return
         }
         beginQueuedEdit(item, index)
@@ -281,14 +281,15 @@ class QueueOrchestrationDelegate(
             reportQueueBusy()
             return
         }
-        uploadIntakeDelegate.withUploadGate(handle.state.inputText.trim()) { text ->
+        uploadIntakeDelegate.withUploadGate(handle.state.inputText.trim()) {
             // The upload wait is async — bail if the edit was cancelled (or replaced) meanwhile.
             if (handle.state.editingQueuedItem != session) return@withUploadGate
             if (withdrawingForEdit != null) {
                 reportQueueBusy()
                 return@withUploadGate
             }
-            val edited = sendDispatchDelegate.buildSendSpec(text)?.let { spec ->
+            // Read at fire time: the field stays editable while the upload wait runs.
+            val edited = sendDispatchDelegate.buildSendSpec(handle.state.inputText.trim())?.let { spec ->
                 spec.copy(
                     localId = session.original.localId,
                     quotes = handle.state.pendingQuotes.takeIf { quotesSupportedOn(spec.endpoint) }.orEmpty(),
@@ -350,7 +351,7 @@ class QueueOrchestrationDelegate(
         handle.scope.launch {
             try {
                 if (!queuedTurnDelegate.cancel(current)) {
-                    reportWithdrawRefused()
+                    reportWithdrawRefused(current)
                     return@launch
                 }
                 // A withdrawal that landed applied a receipt, which retires the row. One still
@@ -425,9 +426,16 @@ class QueueOrchestrationDelegate(
         handle.setError(ChatNotice.QUEUE_WITHDRAW_BUSY.marker())
     }
 
-    /** A withdrawal the server declined. Shared, so the × and the tap-to-edit read the same. */
-    private fun reportWithdrawRefused() {
-        handle.setError(ChatNotice.QUEUE_WITHDRAW_REFUSED.marker())
+    /**
+     * A withdrawal of [row] that was refused. Shared, so the × and the tap-to-edit read the same;
+     * "from the server" only for a row the server confirmed holding.
+     */
+    private fun reportWithdrawRefused(row: QueuedMessage) {
+        val notice = when (row.server?.id) {
+            null -> ChatNotice.QUEUE_WITHDRAW_UNCONFIRMED
+            else -> ChatNotice.QUEUE_WITHDRAW_REFUSED
+        }
+        handle.setError(notice.marker())
     }
 
     fun cancelQueued(localId: String) {
@@ -480,7 +488,7 @@ class QueueOrchestrationDelegate(
                     // be handed one, so its × is a permanent no-op while the row itself refuses
                     // every drain. Silence made that read as a dead button on a row the UI has
                     // already labelled as needing attention.
-                    reportWithdrawRefused()
+                    reportWithdrawRefused(item)
                     return@launch
                 }
                 // Re-checked after the round trip, not only before it: an edit session opened while
